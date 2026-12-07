@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist_Mono, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
 // Body: a warm, humanist grotesk — readable and distinct from the default look.
-const sans = Hanken_Grotesk({
-  variable: "--font-sans-base",
-  subsets: ["latin"],
-});
+const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-sans-base" });
 
 // Headings: an organic serif that suits a farm/food brand and gives the pages a
 // recognisable voice rather than the generic geometric-sans template feel.
@@ -72,7 +70,7 @@ return (
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${sans.variable} ${display.variable} ${mono.variable} h-full antialiased`}
+      className={cn("h-full", "antialiased", sans.variable, display.variable, mono.variable, "font-sans")}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
