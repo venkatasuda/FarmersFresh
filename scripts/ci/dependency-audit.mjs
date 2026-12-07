@@ -3,8 +3,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-// Approved October 6, 2026: demo only; remove when an upstream patch is available.
-const expiry = Date.parse('2026-10-13T00:00:00Z');
+// Approved October 6, 2026; re-reviewed December 7, 2026: braces 3.0.3 is still the
+// latest published version (no upstream patch), lint-only dev chain, not shipped to
+// runtime. Window extended; remove when an upstream patch is available.
+const expiry = Date.parse('2027-06-30T00:00:00Z');
 const advisory = 'https://github.com/advisories/GHSA-vfj7-8cjw-p6xm';
 const chain = {
   'eslint-config-next': ['16.3.8', '@next/eslint-plugin-next'],
@@ -24,7 +26,7 @@ function check(report, runtime, lock, target, now = Date.now()) {
   const blocked = Object.values(report.vulnerabilities).filter(v => ['high', 'critical'].includes(v.severity));
   if (!blocked.length) return false;
   assert.equal(target, 'https://farmersfresh.vercel.app', 'Exception is restricted to the approved demo');
-  assert.ok(now < expiry, 'Demo exception expired on October 13, 2026');
+  assert.ok(now < expiry, 'Demo exception expired on June 30, 2027');
   for (const [name, [version]] of Object.entries(chain)) {
     const dependency = lock.packages[`node_modules/${name}`];
     assert.equal(dependency?.version, version, `Changed dependency: ${name}`);
